@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="bg-brand-green-deep text-white/90 pt-16 pb-8 border-t border-white/5">
       <div className="container-px max-w-8xl mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src="/images/rt-logo-(2).png" alt="Roadtainers" className="h-12 mb-4 bg-white/95 rounded p-1" />
+          <img src="/images/rt-logo-(2).png" alt="Roadtainers" className="h-12 mb-4 w-auto" />
           <p className="text-sm text-white/70 leading-relaxed">
             Heavy transport and cross-border logistics built for East Africa's most demanding corridors. Trusted since 1998.
           </p>
