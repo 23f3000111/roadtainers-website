@@ -94,4 +94,53 @@ export const corridors = [
       [29.2356, -1.6792], // Goma
     ],
   },
+
+  // ── Connector corridors so every hub has at least two exits ──────────────
+  {
+    id: 'kigali-goma',
+    label: 'Kigali → Rubavu → Goma',
+    points: [
+      [30.0619, -1.9441], // Kigali
+      [29.7378, -1.4992], // Musanze (Ruhengeri)
+      [29.2575, -1.7019], // Rubavu / Gisenyi border
+      [29.2356, -1.6792], // Goma
+    ],
+  },
+  {
+    id: 'kampala-juba',
+    label: 'Kampala → Gulu → Juba',
+    points: [
+      [32.5825,  0.3476], // Kampala
+      [32.2547,  2.2503], // Karuma
+      [32.2880,  2.7747], // Gulu
+      [32.1370,  3.2856], // Atiak
+      [32.0464,  3.6045], // Nimule (border)
+      [31.5825,  4.8517], // Juba
+    ],
+  },
+  {
+    id: 'dar-mombasa',
+    label: 'Dar es Salaam → Tanga → Mombasa (coastal)',
+    points: [
+      [39.2083, -6.7924], // Dar es Salaam
+      [38.9000, -6.4400], // Bagamoyo
+      [38.9667, -5.4222], // Pangani
+      [39.0997, -5.0700], // Tanga
+      [39.1900, -4.7000], // Horohoro
+      [39.1300, -4.5500], // Lunga Lunga (border)
+      [39.6682, -4.0435], // Mombasa
+    ],
+  },
+  {
+    id: 'goma-lubumbashi',
+    label: 'Goma → Bukavu → Lake Tanganyika → Lubumbashi',
+    points: [
+      [29.2356, -1.6792], // Goma
+      [28.8472, -2.5083], // Bukavu
+      [29.1942, -5.9469], // Kalemie
+      [28.9500, -8.7500], // Moba / lake south
+      [28.6500, -10.4500], // Kasenga
+      [27.4793, -11.6610], // Lubumbashi
+    ],
+  },
 ];

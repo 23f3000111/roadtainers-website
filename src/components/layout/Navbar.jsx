@@ -6,6 +6,7 @@ const links = [
   { to: '/#services', label: 'Services', anchor: 'services' },
   { to: '/network',   label: 'Network'  },
   { to: '/about',     label: 'About'    },
+  { to: '/careers',   label: 'Careers'  },
   { to: '/contact',   label: 'Contact'  },
 ];
 
