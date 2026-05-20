@@ -68,11 +68,14 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         showSolid
-          ? 'bg-brand-ink/85 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20'
+          ? 'bg-gradient-to-r from-brand-green-deep via-brand-green-soft to-brand-green-deep backdrop-blur-xl border-b border-brand-yellow/15 shadow-lg shadow-black/30'
           : 'bg-transparent'
       }`}
     >
-      <nav className="container-px max-w-8xl mx-auto flex items-center justify-between h-20">
+      {showSolid && (
+        <div className="absolute inset-0 pointer-events-none opacity-60 mix-blend-overlay bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent_40%,transparent_70%,rgba(0,0,0,0.18))]" />
+      )}
+      <nav className="relative container-px max-w-8xl mx-auto flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-2" aria-label="Roadtainers home">
           <img src="/images/rt-logo-(2).png" alt="Roadtainers Mombasa Ltd" className="h-11 w-auto" />
         </Link>
@@ -101,7 +104,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden bg-brand-ink/95 backdrop-blur-xl border-t border-white/10">
+        <div className="lg:hidden bg-gradient-to-b from-brand-green-deep to-brand-green-soft backdrop-blur-xl border-t border-brand-yellow/15">
           <ul className="container-px max-w-8xl mx-auto py-6 flex flex-col gap-4">
             {links.map(l => (
               <li key={l.to}>{renderLink(l, true)}</li>

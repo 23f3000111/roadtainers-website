@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 
 export default function PageHeader({ title, eyebrow, intro, breadcrumbs = [] }) {
   return (
-    <header className="relative pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-brand-green-deep via-brand-charcoal to-brand-ink overflow-hidden border-b border-white/5">
+    <header className="relative pt-24 pb-10 md:pt-28 md:pb-14 bg-gradient-to-b from-brand-green-deep via-brand-charcoal to-brand-ink overflow-hidden border-b border-white/5">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(31,163,74,0.22),transparent_55%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,184,0,0.07),transparent_55%)]" />
@@ -29,8 +29,8 @@ export default function PageHeader({ title, eyebrow, intro, breadcrumbs = [] }) 
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-3 text-5xl md:text-7xl font-extrabold leading-[1.05] tracking-tightest text-balance">{title}</h1>
-        {intro && <p className="mt-4 text-lg text-white/70 max-w-3xl leading-relaxed">{intro}</p>}
+        <h1 className="mt-3 text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tightest text-balance">{title}</h1>
+        {intro && <p className="mt-3 text-base md:text-lg text-white/70 max-w-3xl leading-relaxed">{intro}</p>}
       </div>
     </header>
   );

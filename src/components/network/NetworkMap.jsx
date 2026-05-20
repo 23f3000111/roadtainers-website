@@ -107,23 +107,42 @@ export default function NetworkMap() {
           }
         </Geographies>
 
+        <defs>
+          <filter id="route-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="1.6" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
         <g ref={routesRef}>
           {corridors.map(c => {
             const lineString = { type: 'LineString', coordinates: c.points };
             const d = pathGen(lineString);
             return (
-              <path
-                key={c.id}
-                data-route-id={c.id}
-                d={d}
-                fill="none"
-                stroke="#F5B800"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeDasharray="6 4"
-                strokeOpacity={0.85}
-              />
+              <g key={c.id}>
+                <path
+                  d={d}
+                  fill="none"
+                  stroke="#F5B800"
+                  strokeWidth={5}
+                  strokeOpacity={0.25}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  data-route-id={c.id}
+                  d={d}
+                  fill="none"
+                  stroke="#F5B800"
+                  strokeWidth={2.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  filter="url(#route-glow)"
+                />
+              </g>
             );
           })}
 

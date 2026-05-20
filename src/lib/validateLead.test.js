@@ -62,5 +62,38 @@ describe('validateLead', () => {
   it('exports a FIELDS map describing required fields per form_type', () => {
     expect(FIELDS.quote.required).toContain('email');
     expect(FIELDS.contact.required).toContain('subject');
+    expect(FIELDS.career.required).toContain('position');
+  });
+
+  it('validates a career payload with position + salary + location', () => {
+    const r = validateLead({
+      form_type: 'career', name: 'Jane', email: 'jane@x.com',
+      phone: '+254712345678', position: 'Driver',
+      preferredSalary: 'KSh 80,000', preferredLocation: 'Mombasa',
+      message: 'Available immediately', resumeLink: 'https://drive.example.com/cv',
+      agreed_to_terms: true, website: '',
+    });
+    expect(r.ok).toBe(true);
+  });
+
+  it('rejects a career payload missing position', () => {
+    const r = validateLead({
+      form_type: 'career', name: 'Jane', email: 'jane@x.com',
+      position: '', preferredSalary: '80k', preferredLocation: 'Mombasa',
+      agreed_to_terms: true, website: '',
+    });
+    expect(r.ok).toBe(false);
+    expect(r.errors.position).toMatch(/required/i);
+  });
+
+  it('rejects a non-URL resume link', () => {
+    const r = validateLead({
+      form_type: 'career', name: 'Jane', email: 'jane@x.com',
+      position: 'Driver', preferredSalary: '80k', preferredLocation: 'Mombasa',
+      resumeLink: 'not-a-url',
+      agreed_to_terms: true, website: '',
+    });
+    expect(r.ok).toBe(false);
+    expect(r.errors.resumeLink).toMatch(/url/i);
   });
 });

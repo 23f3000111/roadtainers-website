@@ -3,63 +3,95 @@ export const COUNTRIES = ['404', '800', '646', '834', '728', '180'];
 // Human-readable names for display (KE, UG, RW, TZ, SS, DRC)
 export const COUNTRY_NAMES = ['Kenya', 'Uganda', 'Rwanda', 'Tanzania', 'South Sudan', 'DRC'];
 
+// Cities kept for legacy imports. Markers were dropped from the map in favour
+// of country labels — leaving the array here in case we want them back.
 export const cities = [
-  { name: 'Mombasa',     coords: [39.6682,  -4.0435], type: 'hub'     },
-  { name: 'Nairobi',     coords: [36.8219,  -1.2921], type: 'hub'     },
-  { name: 'Kampala',     coords: [32.5825,   0.3476], type: 'hub'     },
-  { name: 'Kigali',      coords: [30.0619,  -1.9441], type: 'hub'     },
-  { name: 'Juba',        coords: [31.5825,   4.8517], type: 'hub'     },
-  { name: 'Dar es Salaam', coords: [39.2083,-6.7924], type: 'hub'     },
-  { name: 'Lubumbashi',  coords: [27.4793, -11.6610], type: 'hub'     },
-  { name: 'Kisumu',      coords: [34.7680,  -0.0917], type: 'service' },
-  { name: 'Eldoret',     coords: [35.2698,   0.5143], type: 'service' },
-  { name: 'Malaba',      coords: [34.2756,   0.6376], type: 'service' },
-  { name: 'Goma',        coords: [29.2356,  -1.6792], type: 'service' },
-  { name: 'Bukavu',      coords: [28.8472,  -2.5083], type: 'service' },
-  { name: 'Wau',         coords: [27.9783,   7.7019], type: 'service' },
+  { name: 'Mombasa',       coords: [39.6682,  -4.0435], type: 'hub' },
+  { name: 'Nairobi',       coords: [36.8219,  -1.2921], type: 'hub' },
+  { name: 'Kampala',       coords: [32.5825,   0.3476], type: 'hub' },
+  { name: 'Kigali',        coords: [30.0619,  -1.9441], type: 'hub' },
+  { name: 'Juba',          coords: [31.5825,   4.8517], type: 'hub' },
+  { name: 'Dar es Salaam', coords: [39.2083,  -6.7924], type: 'hub' },
+  { name: 'Lubumbashi',    coords: [27.4793, -11.6610], type: 'hub' },
 ];
 
+// Each corridor traces approximate real-road geometry via many intermediate
+// waypoints, so the rendered piecewise polyline reads as a snaking corridor
+// rather than a straight aviation arc.
 export const corridors = [
   {
     id: 'mombasa-kigali',
     label: 'Mombasa → Nairobi → Kampala → Kigali',
     points: [
-      [39.6682, -4.0435],
-      [36.8219, -1.2921],
-      [35.2698,  0.5143],
-      [34.2756,  0.6376],
-      [32.5825,  0.3476],
-      [30.0619, -1.9441],
+      [39.6682, -4.0435], // Mombasa
+      [38.5650, -3.3956], // Voi
+      [37.6500, -2.0500], // Sultan Hamud
+      [36.8219, -1.2921], // Nairobi
+      [36.4319, -0.7172], // Naivasha
+      [36.0667, -0.2833], // Nakuru
+      [35.7283,  0.0500], // Molo / Mau
+      [35.2698,  0.5143], // Eldoret
+      [34.7700,  0.6100], // Webuye
+      [34.2756,  0.6376], // Malaba (border)
+      [34.1750,  1.0822], // Mbale
+      [33.2042,  0.4244], // Jinja
+      [32.5825,  0.3476], // Kampala
+      [31.7333, -0.3422], // Masaka
+      [30.6500, -0.6033], // Mbarara
+      [29.9856, -1.2492], // Kabale
+      [29.9319, -1.4400], // Katuna (border)
+      [30.0619, -1.9441], // Kigali
     ],
   },
   {
     id: 'mombasa-juba',
     label: 'Mombasa → Nairobi → Juba',
     points: [
-      [39.6682, -4.0435],
-      [36.8219, -1.2921],
-      [35.2698,  0.5143],
-      [31.5825,  4.8517],
+      [39.6682, -4.0435], // Mombasa
+      [38.5650, -3.3956], // Voi
+      [36.8219, -1.2921], // Nairobi
+      [36.0667, -0.2833], // Nakuru
+      [35.2698,  0.5143], // Eldoret
+      [34.9883,  1.0157], // Kitale
+      [34.6000,  2.3000], // Lodwar approach
+      [34.3517,  4.2046], // Lokichoggio
+      [32.0464,  3.6045], // Nimule (border)
+      [31.5825,  4.8517], // Juba
     ],
   },
   {
     id: 'dar-lubumbashi',
-    label: 'Dar es Salaam → Lubumbashi (via Tanzania)',
+    label: 'Dar es Salaam → Mbeya → Lubumbashi',
     points: [
-      [39.2083, -6.7924],
-      [35.7516, -6.1630],
-      [31.6133, -8.9094],
-      [27.4793, -11.6610],
+      [39.2083, -6.7924], // Dar es Salaam
+      [37.6500, -6.8278], // Morogoro
+      [35.6917, -7.7700], // Iringa
+      [34.3500, -8.2500], // Makambako
+      [33.4500, -8.9000], // Mbeya
+      [32.7667, -9.3000], // Tunduma
+      [31.1500, -8.8000], // Sumbawanga
+      [29.6300, -9.9300], // Lake Tanganyika south
+      [28.4500, -10.4200], // approach Lubumbashi
+      [27.4793, -11.6610], // Lubumbashi
     ],
   },
   {
     id: 'mombasa-goma',
     label: 'Mombasa → Kampala → Goma (DRC East)',
     points: [
-      [39.6682, -4.0435],
-      [36.8219, -1.2921],
-      [32.5825,  0.3476],
-      [29.2356, -1.6792],
+      [39.6682, -4.0435], // Mombasa
+      [38.5650, -3.3956], // Voi
+      [36.8219, -1.2921], // Nairobi
+      [36.0667, -0.2833], // Nakuru
+      [35.2698,  0.5143], // Eldoret
+      [34.2756,  0.6376], // Malaba
+      [33.2042,  0.4244], // Jinja
+      [32.5825,  0.3476], // Kampala
+      [31.0500, -0.4500], // Bushenyi
+      [30.6500, -0.6033], // Mbarara
+      [29.9856, -1.2492], // Kabale
+      [29.6850, -1.2856], // Kisoro
+      [29.2356, -1.6792], // Goma
     ],
   },
 ];

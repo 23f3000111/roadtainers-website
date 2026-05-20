@@ -5,6 +5,7 @@ import Network from './pages/Network';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Quote from './pages/Quote';
+import Careers from './pages/Careers';
 import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
 
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/quote" element={<Quote />} />
+        <Route path="/careers" element={<Careers />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="*" element={<NotFound />} />
       </Route>
