@@ -18,16 +18,17 @@ export default function StoryScroll() {
   return (
     <section className="py-24 md:py-32 bg-brand-ink border-t border-white/5">
       <div className="container-px max-w-8xl mx-auto">
-        <div className="grid lg:grid-cols-3 gap-6 mb-16">
-          {stats.map(s => (
+        <div className="grid lg:grid-cols-3 gap-6 mb-20">
+          {stats.map((s, i) => (
             <motion.div
               key={s.label}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }} transition={{ duration: 0.5 }}
-              className="bg-brand-green-deep border border-white/10 rounded-2xl p-8 flex items-baseline gap-4"
+              viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }}
+              className="relative bg-brand-slate/60 border border-white/10 rounded-2xl p-8 flex items-baseline gap-4 overflow-hidden group hover:border-brand-yellow/30 transition"
             >
-              <span className="text-5xl md:text-6xl font-display font-extrabold text-brand-yellow">{s.value}</span>
-              <span className="text-white/70 uppercase tracking-widest text-sm">{s.label}</span>
+              <div className="absolute -right-2 -top-2 w-32 h-32 rounded-full bg-brand-yellow/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <span className="relative text-5xl md:text-6xl font-display font-extrabold text-brand-yellow leading-none">{s.value}</span>
+              <span className="relative text-white/70 uppercase tracking-widest text-sm">{s.label}</span>
             </motion.div>
           ))}
         </div>
@@ -39,9 +40,11 @@ export default function StoryScroll() {
               key={b.title}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="bg-brand-green-deep/40 border border-white/10 rounded-2xl p-6"
+              className="group bg-brand-slate/50 border border-white/10 rounded-2xl p-6 hover:border-brand-green-bright/30 transition"
             >
-              <b.icon className="w-10 h-10 text-brand-yellow mb-4" />
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-yellow/10 border border-brand-yellow/15 mb-4">
+                <b.icon className="w-5 h-5 text-brand-yellow" />
+              </div>
               <h3 className="text-xl font-display font-bold mb-2">{b.title}</h3>
               <p className="text-white/65 text-sm leading-relaxed">{b.body}</p>
             </motion.div>

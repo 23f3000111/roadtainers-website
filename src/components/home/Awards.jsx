@@ -14,11 +14,13 @@ export default function Awards() {
               key={a.title}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="flex gap-5 bg-brand-green-deep/40 border border-white/10 rounded-2xl p-6"
+              className="group flex gap-5 bg-brand-slate/50 border border-white/10 rounded-2xl p-7 hover:border-brand-yellow/30 transition"
             >
               <div className="flex-none">
-                <Award className="w-10 h-10 text-brand-yellow" />
-                <span className="block mt-2 text-2xl font-display font-bold text-brand-yellow">{a.year}</span>
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-yellow/10 border border-brand-yellow/15">
+                  <Award className="w-5 h-5 text-brand-yellow" />
+                </div>
+                <span className="block mt-3 text-2xl font-display font-bold text-brand-yellow">{a.year}</span>
               </div>
               <div>
                 <h3 className="text-xl font-display font-bold mb-1">{a.title}</h3>

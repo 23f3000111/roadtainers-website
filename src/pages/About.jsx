@@ -32,8 +32,11 @@ export default function About() {
             <motion.div key={v.title}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="bg-brand-green-deep border border-white/10 rounded-2xl p-8"
+              className="relative bg-brand-slate/60 border border-white/10 rounded-2xl p-8 hover:border-brand-yellow/30 transition"
             >
+              <span className="absolute top-8 right-8 font-display font-extrabold text-5xl text-brand-yellow/10">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <span className="text-brand-yellow text-xs font-semibold tracking-[0.2em] uppercase">Value</span>
               <h3 className="mt-2 text-2xl font-display font-bold mb-2">{v.title}</h3>
               <p className="text-white/70 leading-relaxed">{v.body}</p>
@@ -42,18 +45,20 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-20 bg-brand-green-deep border-t border-white/5">
-        <div className="container-px max-w-8xl mx-auto">
+      <section className="relative py-20 bg-brand-charcoal border-t border-white/5 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-fade opacity-50 pointer-events-none" />
+        <div className="relative container-px max-w-8xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-12">Our journey</h2>
-          <ol className="space-y-6 max-w-3xl">
+          <ol className="relative space-y-8 max-w-3xl border-l border-white/10 pl-8">
             {milestones.map((m, i) => (
               <motion.li key={m.year}
                 initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="flex gap-6 items-start"
+                className="relative"
               >
-                <span className="text-3xl font-display font-bold text-brand-yellow w-20 flex-none">{m.year}</span>
-                <p className="text-lg text-white/85 leading-relaxed">{m.body}</p>
+                <span className="absolute -left-[37px] top-1.5 w-3.5 h-3.5 rounded-full bg-brand-yellow ring-4 ring-brand-charcoal" />
+                <span className="block text-2xl md:text-3xl font-display font-bold text-brand-yellow leading-none">{m.year}</span>
+                <p className="mt-2 text-base md:text-lg text-white/85 leading-relaxed">{m.body}</p>
               </motion.li>
             ))}
           </ol>
@@ -65,10 +70,10 @@ export default function About() {
           <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-10">Awards</h2>
           <div className="grid md:grid-cols-2 gap-5">
             {awards.map(a => (
-              <div key={a.title} className="bg-brand-green-deep/40 border border-white/10 rounded-2xl p-6">
+              <div key={a.title} className="group bg-brand-slate/50 border border-white/10 rounded-2xl p-7 hover:border-brand-yellow/30 transition">
                 <span className="block text-2xl font-display font-bold text-brand-yellow mb-1">{a.year}</span>
                 <h3 className="text-lg font-display font-semibold mb-1">{a.title}</h3>
-                <p className="text-white/65 text-sm">{a.body}</p>
+                <p className="text-white/65 text-sm leading-relaxed">{a.body}</p>
               </div>
             ))}
           </div>

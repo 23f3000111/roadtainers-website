@@ -68,7 +68,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         showSolid
-          ? 'bg-brand-green-deep/95 backdrop-blur-md border-b border-white/5'
+          ? 'bg-brand-ink/85 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20'
           : 'bg-transparent'
       }`}
     >
@@ -101,7 +101,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden bg-brand-green-deep border-t border-white/10">
+        <div className="lg:hidden bg-brand-ink/95 backdrop-blur-xl border-t border-white/10">
           <ul className="container-px max-w-8xl mx-auto py-6 flex flex-col gap-4">
             {links.map(l => (
               <li key={l.to}>{renderLink(l, true)}</li>

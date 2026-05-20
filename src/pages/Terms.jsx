@@ -13,9 +13,9 @@ export default function Terms() {
       <section className="py-20 bg-brand-ink">
         <div className="container-px max-w-4xl mx-auto prose-invert">
           <nav className="mb-12 flex flex-wrap gap-3 text-sm">
-            <a href="#terms"   className="px-3 py-1.5 bg-brand-green-deep border border-white/10 rounded-full hover:border-brand-yellow">Terms of Use</a>
-            <a href="#privacy" className="px-3 py-1.5 bg-brand-green-deep border border-white/10 rounded-full hover:border-brand-yellow">Privacy Policy</a>
-            <a href="#data"    className="px-3 py-1.5 bg-brand-green-deep border border-white/10 rounded-full hover:border-brand-yellow">Data Collection</a>
+            <a href="#terms"   className="px-4 py-1.5 bg-brand-slate/60 border border-white/10 rounded-full hover:border-brand-yellow transition">Terms of Use</a>
+            <a href="#privacy" className="px-4 py-1.5 bg-brand-slate/60 border border-white/10 rounded-full hover:border-brand-yellow transition">Privacy Policy</a>
+            <a href="#data"    className="px-4 py-1.5 bg-brand-slate/60 border border-white/10 rounded-full hover:border-brand-yellow transition">Data Collection</a>
           </nav>
 
           <article id="terms" className="space-y-5 text-white/85 leading-relaxed">
