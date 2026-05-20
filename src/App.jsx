@@ -5,6 +5,7 @@ import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Fleet from './pages/Fleet';
 import Network from './pages/Network';
+import About from './pages/About';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/fleet" element={<Fleet />} />
         <Route path="/network" element={<Network />} />
+        <Route path="/about" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
