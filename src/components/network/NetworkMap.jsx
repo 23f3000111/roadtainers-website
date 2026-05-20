@@ -42,24 +42,27 @@ export default function NetworkMap() {
       );
     });
 
-    const trucks = root.querySelectorAll('g[data-truck-for]');
+    const trucks = root.querySelectorAll('g[data-corridor-id]');
     trucks.forEach((truck, idx) => {
-      const corridorId = truck.getAttribute('data-truck-for');
+      const corridorId = truck.getAttribute('data-corridor-id');
+      const reverse    = truck.getAttribute('data-direction') === 'reverse';
       const path = root.querySelector(`path[data-route-id="${corridorId}"]`);
       if (!path) return;
       const len = path.getTotalLength();
       const state = { d: 0 };
+      const duration = 10 + (idx % 6) * 1.8; // 10–19 s, varied
 
       tweens.push(
         gsap.to(state, {
           d: len,
-          duration: 12 + idx * 1.5,
+          duration,
           ease: 'none',
           repeat: -1,
-          delay: 3.6 + idx * 0.3,
+          delay: 3.4 + (idx * 0.18) % 2.4,
           onStart: () => { truck.style.visibility = 'visible'; },
           onUpdate: () => {
-            const pt = path.getPointAtLength(state.d);
+            const dist = reverse ? len - state.d : state.d;
+            const pt   = path.getPointAtLength(dist);
             truck.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
           },
         })
@@ -146,8 +149,13 @@ export default function NetworkMap() {
             );
           })}
 
-          {corridors.map(c => (
-            <g key={`truck-${c.id}`} data-truck-for={c.id} style={{ visibility: 'hidden' }}>
+          {corridors.flatMap(c => ['forward', 'reverse'].map(direction => (
+            <g
+              key={`truck-${c.id}-${direction}`}
+              data-corridor-id={c.id}
+              data-direction={direction}
+              style={{ visibility: 'hidden' }}
+            >
               <circle r={7} fill="#F5B800" fillOpacity={0.22} />
               <circle r={4.2} fill="#F5B800" fillOpacity={0.55} />
               <g transform="translate(-4 -3)">
@@ -157,7 +165,7 @@ export default function NetworkMap() {
                 <circle cx={6}   cy={5.6} r={0.85} fill="#0B3D2E" />
               </g>
             </g>
-          ))}
+          )))}
         </g>
 
         {COUNTRY_LABELS.map(c => (

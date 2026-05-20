@@ -103,7 +103,7 @@ export const services = [
     slug: 'local-shunting',
     title: 'Local Shunting',
     short: 'High-volume port-area shunting, terminal-to-CFS moves and last-mile delivery in Mombasa.',
-    image: '/images/Centralized Facilities.jpg',
+    image: '/images/local-shunting.jpg',
     body: [
       'Roadtainers handles container shunting between Kilindini Port, CFSs and ICDs across the Mombasa metropolitan area — keeping your imports moving and your demurrage under control.',
       'Our local-shunting fleet is on call 24/7 with KPA-cleared drivers and direct gate access.',

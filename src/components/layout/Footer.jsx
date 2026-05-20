@@ -10,7 +10,7 @@ export default function Footer() {
 
       <div className="relative container-px max-w-8xl mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src="/images/rt-logo-(2).png" alt="Roadtainers" className="h-12 mb-4 w-auto" />
+          <img src="/images/rt-logo-(White).png" alt="Roadtainers" className="h-12 mb-4 w-auto" />
           <p className="text-sm text-white/70 leading-relaxed mb-5">
             Heavy transport and cross-border logistics built for East Africa's most demanding corridors. Trusted since 1998.
           </p>

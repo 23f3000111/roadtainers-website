@@ -143,4 +143,30 @@ export const corridors = [
       [27.4793, -11.6610], // Lubumbashi
     ],
   },
+  {
+    id: 'juba-goma',
+    label: 'Juba → Bunia → Beni → Goma (DRC northeast)',
+    points: [
+      [31.5825,  4.8517], // Juba
+      [30.6818,  4.0900], // Yei
+      [30.2231,  3.8531], // Aba (DRC border)
+      [30.2426,  1.5644], // Bunia
+      [29.4733,  0.4914], // Beni
+      [29.2858,  0.1391], // Butembo
+      [29.2356, -1.6792], // Goma
+    ],
+  },
+  {
+    id: 'juba-wau',
+    label: 'Juba → Bor → Wau (South Sudan internal)',
+    points: [
+      [31.5825,  4.8517], // Juba
+      [31.5530,  6.2098], // Bor
+      [30.7800,  7.0000], // Rumbek approach
+      [29.4500,  7.4000], // Tonj
+      [27.9783,  7.7019], // Wau
+      [29.0500,  6.4000], // back via Rumbek south
+      [31.5825,  4.8517], // Juba (loop close)
+    ],
+  },
 ];

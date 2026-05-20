@@ -78,7 +78,7 @@ export default function Navbar() {
       )}
       <nav className="relative container-px max-w-8xl mx-auto flex items-center justify-between h-20">
         <Link to="/" className="flex items-center gap-2" aria-label="Roadtainers home">
-          <img src="/images/rt-logo-(2).png" alt="Roadtainers Mombasa Ltd" className="h-11 w-auto" />
+          <img src="/images/rt-logo-(White).png" alt="Roadtainers Mombasa Ltd" className="h-11 w-auto" />
         </Link>
 
         <ul className="hidden lg:flex items-center gap-8">
