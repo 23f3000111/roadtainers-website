@@ -3,4 +3,9 @@ dist
 .env
 .env.local
 .DS_Store
-node_modules
+.vscode
+.idea
+.vite
+coverage
+*.log
+Thumbs.db
