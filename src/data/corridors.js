@@ -1,4 +1,7 @@
-export const COUNTRIES = ['KEN','UGA','RWA','TZA','SSD','COD'];
+// ISO 3166-1 numeric codes used by world-atlas topojson (geo.id)
+export const COUNTRIES = ['404', '800', '646', '834', '728', '180'];
+// Human-readable names for display (KE, UG, RW, TZ, SS, DRC)
+export const COUNTRY_NAMES = ['Kenya', 'Uganda', 'Rwanda', 'Tanzania', 'South Sudan', 'DRC'];
 
 export const cities = [
   { name: 'Mombasa',     coords: [39.6682,  -4.0435], type: 'hub'     },
