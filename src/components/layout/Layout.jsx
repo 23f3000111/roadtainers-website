@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import PreFooterCTA from './PreFooterCTA';
+import ScrollProgress from '../ui/ScrollProgress';
 
 export default function Layout() {
   const { pathname, hash, search } = useLocation();
@@ -22,6 +23,7 @@ export default function Layout() {
 
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main><Outlet /></main>
       <PreFooterCTA />

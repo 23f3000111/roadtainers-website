@@ -77,7 +77,7 @@ export default function NetworkMap() {
   const pathGen = geoPath(projection);
 
   return (
-    <div className="relative w-full aspect-[4/3] md:aspect-[16/10] bg-brand-charcoal rounded-2xl overflow-hidden border border-white/10">
+    <div className="relative w-full aspect-[4/3] md:aspect-[16/10] bg-brand-charcoal rounded-2xl overflow-hidden border border-brand-green-bright/20 shadow-2xl shadow-brand-green-deep/30">
       <ComposableMap
         projection="geoMercator"
         projectionConfig={PROJECTION_CONFIG}

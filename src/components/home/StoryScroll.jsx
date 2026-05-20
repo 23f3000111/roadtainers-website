@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Truck, Container, Globe2 } from 'lucide-react';
 import SectionHeading from '../ui/SectionHeading';
+import AnimatedCounter from '../ui/AnimatedCounter';
 
 const stats = [
   { label: 'Fleet units',      value: '140+' },
@@ -27,7 +28,9 @@ export default function StoryScroll() {
               className="relative bg-brand-slate/60 border border-white/10 rounded-2xl p-8 flex items-baseline gap-4 overflow-hidden group hover:border-brand-yellow/30 transition"
             >
               <div className="absolute -right-2 -top-2 w-32 h-32 rounded-full bg-brand-yellow/5 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <span className="relative text-5xl md:text-6xl font-display font-extrabold text-brand-yellow leading-none">{s.value}</span>
+              <span className="relative text-5xl md:text-6xl font-display font-extrabold text-brand-yellow leading-none">
+                <AnimatedCounter value={s.value} />
+              </span>
               <span className="relative text-white/70 uppercase tracking-widest text-sm">{s.label}</span>
             </motion.div>
           ))}

@@ -3,9 +3,10 @@ import { Phone, Mail, MapPin, MessageCircle, Facebook, ArrowUpRight } from 'luci
 
 export default function Footer() {
   return (
-    <footer className="relative bg-brand-ink text-white/90 pt-16 pb-8 border-t border-white/5 overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-green-bright/40 to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(31,163,74,0.08),transparent_50%)] pointer-events-none" />
+    <footer className="relative bg-gradient-to-b from-brand-green-deep via-brand-green-deep/80 to-brand-ink text-white/90 pt-16 pb-8 border-t border-white/5 overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-yellow/50 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(31,163,74,0.18),transparent_55%)] pointer-events-none" />
+      <div className="absolute inset-0 noise opacity-[0.04] pointer-events-none mix-blend-overlay" />
 
       <div className="relative container-px max-w-8xl mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>

@@ -21,7 +21,7 @@ export default function WhyUs() {
               key={r.title}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="group relative bg-brand-slate/60 border border-white/10 rounded-2xl p-6 hover:border-brand-green-bright/40 hover:bg-brand-slate transition-all duration-300"
+              className="group relative bg-brand-slate/60 border border-white/10 rounded-2xl p-6 hover:border-brand-green-bright/40 hover:bg-brand-slate hover:-translate-y-1 transition-all duration-300"
             >
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 mb-4 group-hover:bg-brand-yellow/15 transition">
                 <r.icon className="w-6 h-6 text-brand-yellow" />
