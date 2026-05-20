@@ -4,7 +4,7 @@ import { geoPath, geoMercator } from 'd3-geo';
 import gsap from 'gsap';
 import { COUNTRIES, cities, corridors } from '../../data/corridors';
 
-const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json';
+const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
 const PROJECTION_CONFIG = { scale: 950, center: [33, 0] };
 
@@ -85,9 +85,9 @@ export default function NetworkMap() {
                   geography={geo}
                   fill={isActive ? '#1FA34A' : '#0A2A1F'}
                   stroke={isActive ? '#F7F4EC' : '#0A2A1F'}
-                  strokeWidth={isActive ? 0.7 : 0.4}
+                  strokeWidth={isActive ? 1.4 : 0.4}
                   style={{
-                    default: { outline: 'none', strokeOpacity: isActive ? 0.5 : 1 },
+                    default: { outline: 'none', strokeOpacity: isActive ? 0.7 : 1 },
                     hover:   { fill: isActive ? '#28BD58' : '#0A2A1F', outline: 'none' },
                     pressed: { outline: 'none' },
                   }}

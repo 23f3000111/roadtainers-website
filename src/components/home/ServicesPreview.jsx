@@ -98,16 +98,20 @@ export default function ServicesPreview() {
         <button
           type="button"
           aria-label="Previous service"
+          aria-hidden={!hovered}
+          tabIndex={hovered ? 0 : -1}
           onClick={() => nudge(-1)}
-          className={`hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-brand-green-deep/95 border border-white/15 text-brand-cream hover:bg-brand-yellow hover:text-brand-ink hover:border-brand-yellow transition-all ${hovered ? 'opacity-100' : 'opacity-0 md:opacity-60'}`}
+          className={`hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-brand-green-deep/95 border border-white/15 text-brand-cream hover:bg-brand-yellow hover:text-brand-ink hover:border-brand-yellow transition-all duration-300 ${hovered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
         <button
           type="button"
           aria-label="Next service"
+          aria-hidden={!hovered}
+          tabIndex={hovered ? 0 : -1}
           onClick={() => nudge(1)}
-          className={`hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-brand-green-deep/95 border border-white/15 text-brand-cream hover:bg-brand-yellow hover:text-brand-ink hover:border-brand-yellow transition-all ${hovered ? 'opacity-100' : 'opacity-0 md:opacity-60'}`}
+          className={`hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-brand-green-deep/95 border border-white/15 text-brand-cream hover:bg-brand-yellow hover:text-brand-ink hover:border-brand-yellow transition-all duration-300 ${hovered ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
         >
           <ChevronRight className="w-6 h-6" />
         </button>
