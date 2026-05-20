@@ -15,12 +15,13 @@ export default function Footer() {
         <div>
           <h4 className="text-sm uppercase tracking-widest text-brand-yellow mb-4">Services</h4>
           <ul className="space-y-2 text-sm">
-            <li><Link to="/services/heavy-transport"   className="hover:text-brand-yellow">Heavy Transport</Link></li>
-            <li><Link to="/services/container-haulage" className="hover:text-brand-yellow">Container Haulage</Link></li>
-            <li><Link to="/services/tanker-services"   className="hover:text-brand-yellow">Tanker Services</Link></li>
-            <li><Link to="/services/crane-services"    className="hover:text-brand-yellow">Crane Services</Link></li>
-            <li><Link to="/services/local-shunting"    className="hover:text-brand-yellow">Local Shunting</Link></li>
-            <li><Link to="/services/workshop"          className="hover:text-brand-yellow">Workshop</Link></li>
+            <li><Link to="/?service=transport"          className="hover:text-brand-yellow">Transport</Link></li>
+            <li><Link to="/?service=tractor-trailers"   className="hover:text-brand-yellow">Tractor Trailers</Link></li>
+            <li><Link to="/?service=lifting-facilities" className="hover:text-brand-yellow">Lifting Facilities</Link></li>
+            <li><Link to="/?service=transit-facilities" className="hover:text-brand-yellow">Transit Facilities</Link></li>
+            <li><Link to="/?service=general-cargo"      className="hover:text-brand-yellow">General Cargo</Link></li>
+            <li><Link to="/?service=workshop"           className="hover:text-brand-yellow">Workshop</Link></li>
+            <li><Link to="/?service=local-shunting"     className="hover:text-brand-yellow">Local Shunting</Link></li>
           </ul>
         </div>
 
@@ -29,7 +30,6 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link to="/about"   className="hover:text-brand-yellow">About</Link></li>
             <li><Link to="/network" className="hover:text-brand-yellow">Network</Link></li>
-            <li><Link to="/fleet"   className="hover:text-brand-yellow">Fleet</Link></li>
             <li><Link to="/contact" className="hover:text-brand-yellow">Contact</Link></li>
             <li><Link to="/quote"   className="hover:text-brand-yellow">Get a Quote</Link></li>
             <li><Link to="/terms"   className="hover:text-brand-yellow">Terms & Privacy</Link></li>

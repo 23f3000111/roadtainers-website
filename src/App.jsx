@@ -1,9 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
-import Services from './pages/Services';
-import ServiceDetail from './pages/ServiceDetail';
-import Fleet from './pages/Fleet';
 import Network from './pages/Network';
 import About from './pages/About';
 import Contact from './pages/Contact';
@@ -16,9 +13,6 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:slug" element={<ServiceDetail />} />
-        <Route path="/fleet" element={<Fleet />} />
         <Route path="/network" element={<Network />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

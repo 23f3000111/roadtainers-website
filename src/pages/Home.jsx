@@ -12,8 +12,9 @@ export default function Home() {
     <>
       <HeroSlider />
       <StoryScroll />
-      <section className="py-24 md:py-32 bg-brand-green-deep border-t border-white/5">
-        <div className="container-px max-w-8xl mx-auto">
+      <section id="network" className="scroll-mt-20 relative py-24 md:py-32 bg-brand-charcoal border-t border-white/5 overflow-hidden">
+        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
+        <div className="relative container-px max-w-8xl mx-auto">
           <SectionHeading
             eyebrow="Network"
             title="Your Cargo,"

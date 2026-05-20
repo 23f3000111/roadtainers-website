@@ -49,7 +49,8 @@ export default function HeroSlider() {
           transition={{ duration: 0.8, ease: 'easeInOut' }}
         >
           <img src={s.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-br from-brand-ink/85 via-brand-ink/70 to-brand-green-deep/80" />
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-ink/90 via-brand-charcoal/75 to-brand-ink/85" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(31,163,74,0.18),transparent_55%)]" />
         </motion.div>
       </AnimatePresence>
 

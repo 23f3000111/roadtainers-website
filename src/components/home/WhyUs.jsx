@@ -11,8 +11,9 @@ const reasons = [
 
 export default function WhyUs() {
   return (
-    <section className="py-24 md:py-32 bg-brand-green-deep">
-      <div className="container-px max-w-8xl mx-auto">
+    <section className="relative py-24 md:py-32 bg-brand-charcoal overflow-hidden">
+      <div className="absolute inset-0 bg-grid-fade opacity-50 pointer-events-none" />
+      <div className="relative container-px max-w-8xl mx-auto">
         <SectionHeading eyebrow="Why Roadtainers" title="Reliability" accent="As A Service." />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((r, i) => (
@@ -20,9 +21,11 @@ export default function WhyUs() {
               key={r.title}
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="bg-brand-ink/40 border border-white/10 rounded-2xl p-6"
+              className="group relative bg-brand-slate/60 border border-white/10 rounded-2xl p-6 hover:border-brand-green-bright/40 hover:bg-brand-slate transition-all duration-300"
             >
-              <r.icon className="w-10 h-10 text-brand-yellow mb-4" />
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-yellow/10 border border-brand-yellow/20 mb-4 group-hover:bg-brand-yellow/15 transition">
+                <r.icon className="w-6 h-6 text-brand-yellow" />
+              </div>
               <h3 className="text-xl font-display font-bold mb-2">{r.title}</h3>
               <p className="text-white/65 text-sm leading-relaxed">{r.body}</p>
             </motion.div>

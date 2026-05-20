@@ -2,11 +2,21 @@ import { useEffect, useRef } from 'react';
 import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps';
 import { geoPath, geoMercator } from 'd3-geo';
 import gsap from 'gsap';
-import { COUNTRIES, cities, corridors } from '../../data/corridors';
+import { COUNTRIES, corridors } from '../../data/corridors';
 
 const geoUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json';
 
 const PROJECTION_CONFIG = { scale: 950, center: [33, 0] };
+
+// Approximate centroids for country labels (lon, lat).
+const COUNTRY_LABELS = [
+  { id: '404', name: 'Kenya',       coords: [37.9,  0.4] },
+  { id: '800', name: 'Uganda',      coords: [32.3,  1.4] },
+  { id: '646', name: 'Rwanda',      coords: [29.9, -1.9] },
+  { id: '834', name: 'Tanzania',    coords: [34.9, -6.4] },
+  { id: '728', name: 'South Sudan', coords: [30.7,  7.9] },
+  { id: '180', name: 'DRC',         coords: [23.6, -2.9] },
+];
 
 export default function NetworkMap() {
   const routesRef = useRef(null);
@@ -67,7 +77,7 @@ export default function NetworkMap() {
   const pathGen = geoPath(projection);
 
   return (
-    <div className="relative w-full aspect-[4/3] md:aspect-[16/10] bg-brand-green-deep rounded-2xl overflow-hidden border border-white/10">
+    <div className="relative w-full aspect-[4/3] md:aspect-[16/10] bg-brand-charcoal rounded-2xl overflow-hidden border border-white/10">
       <ComposableMap
         projection="geoMercator"
         projectionConfig={PROJECTION_CONFIG}
@@ -83,12 +93,12 @@ export default function NetworkMap() {
                 <Geography
                   key={geo.rsmKey}
                   geography={geo}
-                  fill={isActive ? '#1FA34A' : '#0A2A1F'}
-                  stroke={isActive ? '#F7F4EC' : '#0A2A1F'}
+                  fill={isActive ? '#1FA34A' : '#1A2226'}
+                  stroke={isActive ? '#F7F4EC' : '#10171A'}
                   strokeWidth={isActive ? 1.4 : 0.4}
                   style={{
                     default: { outline: 'none', strokeOpacity: isActive ? 0.7 : 1 },
-                    hover:   { fill: isActive ? '#28BD58' : '#0A2A1F', outline: 'none' },
+                    hover:   { fill: isActive ? '#28BD58' : '#1A2226', outline: 'none' },
                     pressed: { outline: 'none' },
                   }}
                 />
@@ -131,18 +141,23 @@ export default function NetworkMap() {
           ))}
         </g>
 
-        {cities.map(c => (
-          <Marker key={c.name} coordinates={c.coords}>
-            <circle
-              r={c.type === 'hub' ? 4 : 2.5}
-              fill="#F5B800"
-              stroke="#0B3D2E"
-              strokeWidth={1.5}
-            />
+        {COUNTRY_LABELS.map(c => (
+          <Marker key={c.id} coordinates={c.coords}>
             <text
               textAnchor="middle"
-              y={-10}
-              style={{ fontFamily: 'Inter', fill: '#fff', fontSize: 9, fontWeight: 600, paintOrder: 'stroke', stroke: '#0A0A0A', strokeWidth: 2, strokeOpacity: 0.6 }}
+              style={{
+                fontFamily: 'Sora, Inter, sans-serif',
+                fill: '#F7F4EC',
+                fontSize: 12,
+                fontWeight: 700,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                paintOrder: 'stroke',
+                stroke: '#0A0A0A',
+                strokeWidth: 3,
+                strokeOpacity: 0.75,
+                pointerEvents: 'none',
+              }}
             >
               {c.name}
             </text>
@@ -150,7 +165,7 @@ export default function NetworkMap() {
         ))}
       </ComposableMap>
 
-      <div className="absolute bottom-3 left-3 flex flex-wrap gap-3 text-xs text-white/80 bg-brand-ink/50 backdrop-blur px-3 py-2 rounded-lg">
+      <div className="absolute bottom-3 left-3 flex flex-wrap gap-3 text-xs text-white/80 bg-brand-ink/60 backdrop-blur px-3 py-2 rounded-lg">
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-sm bg-brand-green-bright" />
           Active countries
@@ -158,10 +173,6 @@ export default function NetworkMap() {
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-0.5 bg-brand-yellow" />
           Road corridors
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-brand-yellow border border-brand-green-deep" />
-          Hubs
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-3 h-2 rounded-sm bg-brand-yellow border border-brand-green-deep" />

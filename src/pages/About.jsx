@@ -62,7 +62,7 @@ export default function About() {
 
       <section className="py-20 bg-brand-ink border-t border-white/5">
         <div className="container-px max-w-8xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-10">Recognition</h2>
+          <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-10">Awards</h2>
           <div className="grid md:grid-cols-2 gap-5">
             {awards.map(a => (
               <div key={a.title} className="bg-brand-green-deep/40 border border-white/10 rounded-2xl p-6">

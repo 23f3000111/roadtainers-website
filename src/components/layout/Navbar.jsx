@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 const links = [
-  { to: '/services', label: 'Services' },
-  { to: '/network',  label: 'Network'  },
-  { to: '/fleet',    label: 'Fleet'    },
-  { to: '/about',    label: 'About'    },
-  { to: '/contact',  label: 'Contact'  },
+  { to: '/#services', label: 'Services', anchor: 'services' },
+  { to: '/network',   label: 'Network'  },
+  { to: '/about',     label: 'About'    },
+  { to: '/contact',   label: 'Contact'  },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -26,6 +26,43 @@ export default function Navbar() {
 
   const isHome = pathname === '/';
   const showSolid = scrolled || !isHome;
+
+  const handleAnchorClick = (e, anchor) => {
+    e.preventDefault();
+    setOpen(false);
+    if (isHome) {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate(`/#${anchor}`);
+    }
+  };
+
+  const renderLink = (l, mobile = false) => {
+    const baseClass = mobile
+      ? 'block text-lg font-semibold text-white/90 hover:text-brand-yellow'
+      : 'text-sm font-semibold tracking-wide text-white/90 hover:text-brand-yellow transition-colors';
+    if (l.anchor) {
+      return (
+        <a
+          href={l.to}
+          onClick={(e) => handleAnchorClick(e, l.anchor)}
+          className={baseClass}
+        >
+          {l.label}
+        </a>
+      );
+    }
+    return (
+      <NavLink
+        to={l.to}
+        className={({ isActive }) =>
+          `${baseClass} ${isActive ? 'text-brand-yellow' : ''}`
+        }
+      >
+        {l.label}
+      </NavLink>
+    );
+  };
 
   return (
     <header
@@ -42,18 +79,7 @@ export default function Navbar() {
 
         <ul className="hidden lg:flex items-center gap-8">
           {links.map(l => (
-            <li key={l.to}>
-              <NavLink
-                to={l.to}
-                className={({ isActive }) =>
-                  `text-sm font-semibold tracking-wide text-white/90 hover:text-brand-yellow transition-colors ${
-                    isActive ? 'text-brand-yellow' : ''
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
-            </li>
+            <li key={l.to}>{renderLink(l)}</li>
           ))}
         </ul>
 
@@ -78,11 +104,7 @@ export default function Navbar() {
         <div className="lg:hidden bg-brand-green-deep border-t border-white/10">
           <ul className="container-px max-w-8xl mx-auto py-6 flex flex-col gap-4">
             {links.map(l => (
-              <li key={l.to}>
-                <NavLink to={l.to} className="block text-lg font-semibold text-white/90 hover:text-brand-yellow">
-                  {l.label}
-                </NavLink>
-              </li>
+              <li key={l.to}>{renderLink(l, true)}</li>
             ))}
             <li>
               <Link to="/quote" className="inline-flex items-center gap-1.5 bg-brand-yellow text-brand-ink font-semibold px-5 py-2.5 rounded-full">
