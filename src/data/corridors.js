@@ -119,16 +119,16 @@ export const corridors = [
     ],
   },
   {
-    id: 'dar-mombasa',
-    label: 'Dar es Salaam → Tanga → Mombasa (coastal)',
+    id: 'mombasa-dar',
+    label: 'Mombasa → Tanga → Dar es Salaam (coastal)',
     points: [
-      [39.2083, -6.7924], // Dar es Salaam
-      [38.9000, -6.4400], // Bagamoyo
-      [38.9667, -5.4222], // Pangani
-      [39.0997, -5.0700], // Tanga
-      [39.1900, -4.7000], // Horohoro
-      [39.1300, -4.5500], // Lunga Lunga (border)
       [39.6682, -4.0435], // Mombasa
+      [39.1300, -4.5500], // Lunga Lunga (border)
+      [39.1900, -4.7000], // Horohoro
+      [39.0997, -5.0700], // Tanga
+      [38.9667, -5.4222], // Pangani
+      [38.9000, -6.4400], // Bagamoyo
+      [39.2083, -6.7924], // Dar es Salaam
     ],
   },
   {
@@ -167,6 +167,23 @@ export const corridors = [
       [27.9783,  7.7019], // Wau
       [29.0500,  6.4000], // back via Rumbek south
       [31.5825,  4.8517], // Juba (loop close)
+    ],
+  },
+  {
+    id: 'wau-lubumbashi',
+    label: 'Wau → Western DRC → Lubumbashi',
+    points: [
+      [27.9783,   7.7019], // Wau
+      [27.4000,   5.5000], // Raja
+      [25.8000,   3.9000], // Bondo / northern DRC entry
+      [24.5000,   2.2000], // Buta
+      [23.7000,   0.5500], // Lisala approach
+      [23.4500,  -2.5000], // Boende
+      [22.4167,  -5.9000], // Kananga
+      [23.6000,  -6.1500], // Mbuji-Mayi
+      [24.6000,  -8.8000], // Kamina
+      [25.4667, -10.7167], // Kolwezi
+      [27.4793, -11.6610], // Lubumbashi
     ],
   },
 ];

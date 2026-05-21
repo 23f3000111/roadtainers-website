@@ -30,27 +30,30 @@ export default function NetworkMap() {
 
     paths.forEach((p, idx) => {
       const len = p.getTotalLength();
-      p.style.strokeDasharray  = `${len}`;
-      p.style.strokeDashoffset = `${len}`;
+      p.style.strokeDasharray = `${len}`;
       tweens.push(
-        gsap.to(p, {
-          strokeDashoffset: 0,
-          duration: 3,
-          ease: 'power2.inOut',
-          delay: 0.4 + idx * 0.3,
-        })
+        gsap.fromTo(p,
+          { strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            duration: 3,
+            ease: 'power2.inOut',
+            delay: 0.3 + (idx * 0.25) % 2,
+            repeat: -1,
+            repeatDelay: 1.5,
+          }
+        )
       );
     });
 
     const trucks = root.querySelectorAll('g[data-corridor-id]');
     trucks.forEach((truck, idx) => {
       const corridorId = truck.getAttribute('data-corridor-id');
-      const reverse    = truck.getAttribute('data-direction') === 'reverse';
       const path = root.querySelector(`path[data-route-id="${corridorId}"]`);
       if (!path) return;
       const len = path.getTotalLength();
       const state = { d: 0 };
-      const duration = 10 + (idx % 6) * 1.8; // 10–19 s, varied
+      const duration = 10 + (idx % 6) * 1.6;
 
       tweens.push(
         gsap.to(state, {
@@ -58,11 +61,10 @@ export default function NetworkMap() {
           duration,
           ease: 'none',
           repeat: -1,
-          delay: 3.4 + (idx * 0.18) % 2.4,
+          delay: 3.4 + (idx * 0.22) % 2.5,
           onStart: () => { truck.style.visibility = 'visible'; },
           onUpdate: () => {
-            const dist = reverse ? len - state.d : state.d;
-            const pt   = path.getPointAtLength(dist);
+            const pt = path.getPointAtLength(state.d);
             truck.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
           },
         })
@@ -149,11 +151,10 @@ export default function NetworkMap() {
             );
           })}
 
-          {corridors.flatMap(c => ['forward', 'reverse'].map(direction => (
+          {corridors.map(c => (
             <g
-              key={`truck-${c.id}-${direction}`}
+              key={`truck-${c.id}`}
               data-corridor-id={c.id}
-              data-direction={direction}
               style={{ visibility: 'hidden' }}
             >
               <circle r={7} fill="#F5B800" fillOpacity={0.22} />
@@ -165,7 +166,7 @@ export default function NetworkMap() {
                 <circle cx={6}   cy={5.6} r={0.85} fill="#0B3D2E" />
               </g>
             </g>
-          )))}
+          ))}
         </g>
 
         {COUNTRY_LABELS.map(c => (
