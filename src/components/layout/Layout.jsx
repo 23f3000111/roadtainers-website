@@ -6,7 +6,7 @@ import PreFooterCTA from './PreFooterCTA';
 import ScrollProgress from '../ui/ScrollProgress';
 
 export default function Layout() {
-  const { pathname, hash, search } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -16,10 +16,10 @@ export default function Layout() {
         if (el) el.scrollIntoView({ behavior: 'smooth' });
         else window.scrollTo(0, 0);
       });
-    } else if (!search.includes('service=')) {
+    } else {
       window.scrollTo(0, 0);
     }
-  }, [pathname, hash, search]);
+  }, [pathname, hash]);
 
   return (
     <>

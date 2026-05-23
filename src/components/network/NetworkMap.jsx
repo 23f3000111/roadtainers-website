@@ -36,11 +36,11 @@ export default function NetworkMap() {
           { strokeDashoffset: len },
           {
             strokeDashoffset: 0,
-            duration: 3,
+            duration: 2,
             ease: 'power2.inOut',
             delay: 0.3 + (idx * 0.25) % 2,
             repeat: -1,
-            repeatDelay: 1.5,
+            repeatDelay: 6,
           }
         )
       );
